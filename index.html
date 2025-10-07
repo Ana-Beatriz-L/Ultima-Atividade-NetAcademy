@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Global Adventures Blog</title>
+    <style>
+body {
+    background: #21203f;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    color: #4b3c5d;
+}
+
+header {
+    background: linear-gradient(90deg, #fff1ce 60%, #e7bfa5 100%);
+    padding: 2rem 0 1rem 0;
+    text-align: center;
+    border-bottom: 2px solid #c5a898;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #4b3c5d;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #21203f;
+    margin: 0 auto;
+    max-width: 600px;
+}
+
+nav {
+    background: #c5a898;
+    box-shadow: 0 2px 8px rgba(75,60,93,0.08);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 1rem 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #21203f;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #e7bfa5;
+}
+
+.carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff1ce;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(75,60,93,0.10);
+    padding: 2rem 1rem;
+    margin: 2rem auto;
+    max-width: 600px;
+}
+
+
+.carousel-images {
+    width: 700px;
+    height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #e7bfa5;
+    box-shadow: 0 2px 8px rgba(197,168,152,0.15);
+}
+
+.carousel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(75,60,93,0.10);
+}
+
+.carousel-btn {
+    background: #4b3c5d;
+    color: #fff1ce;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin: 0 1rem;
+    transition: background 0.2s;
+}
+
+.carousel-btn:hover {
+    background: #e7bfa5;
+    color: #21203f;
+}
+
+section#newsletter {
+    background: #e7bfa5;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(75,60,93,0.10);
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 600px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .carousel {
+        flex-direction: column;
+        padding: 1rem 0.5rem;
+    }
+    .carousel-images {
+        width: 90vw;
+        height: 220px;
+    }
+    nav ul {
+        gap: 1rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Jornadas de Amizades: Explorando o mundo juntos</h1>
+        <p>Bem-vindo ao nosso Blog de Aventuras Globais, onde cada rua, viela e avenida tem uma história esperando para ser descoberta. Junte-se a nós enquanto compartilhamos nossas 3 cidades favoritas que conquistaram nossos corações e alimentaram nossa vontade de viajar.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Matamata.html">Matamata - Nova Zelândia</a></li>
+            <li><a href="Kyoto.html">Kyoto - Japão</a></li>
+            <li><a href="Hangzhou.html">Hangzhou - China</a></li>
+            <li><a href="contatos.html">Contatos</a></li>
+        </ul>
+    </nav>
+    <section id="photo-gallery">
+        <div class="carousel">
+            <button class="carousel-btn" id="prevBtn">&#10094;</button>
+            <div class="carousel-images">
+                <img src="matamata1.jpg" class="carousel-img" style="display:block;" alt="Matamata 1">
+                <img src="matamata2.jpg" class="carousel-img" style="display:none;" alt="Matamata 2">
+                <img src="matamata3.jpg" class="carousel-img" style="display:none;" alt="Matamata 3">
+                <img src="kyoto1.jpg" class="carousel-img" style="display:none;" alt="Kyoto 1">
+                <img src="kyoto2.jpg" class="carousel-img" style="display:none;" alt="Kyoto 2">
+                <img src="kyoto3.jpg" class="carousel-img" style="display:none;" alt="Kyoto 3">
+                <img src="Hangzhou1.jpg" class="carousel-img" style="display:none;" alt="Hangzhou 1">
+                <img src="Hangzhou2.jpg" class="carousel-img" style="display:none;" alt="Hangzhou 2">
+                <img src="Hangzhou3.jpg" class="carousel-img" style="display:none;" alt="Hangzhou 3">
+            </div>
+            <button class="carousel-btn" id="nextBtn">&#10095;</button>
+        </div>
+        <script>
+            const images = document.querySelectorAll('.carousel-img');
+            let current = 0;
+            document.getElementById('prevBtn').onclick = function() {
+                images[current].style.display = 'none';
+                current = (current - 1 + images.length) % images.length;
+                images[current].style.display = 'block';
+            };
+            document.getElementById('nextBtn').onclick = function() {
+                images[current].style.display = 'none';
+                current = (current + 1) % images.length;
+                images[current].style.display = 'block';
+            };
+        </script>
+    </section>
+    <section id="newsletter">
+        <form method="post" class="newsletter-form">
+            <label for="newsletter-email">Receba novidades e dicas de viagem:</label>
+            <input type="email" id="newsletter-email" name="email" placeholder="Digite seu endereço de e-mail" required>
+            <div style="margin: 1rem 0;">
+                <input type="checkbox" id="consent" name="consent" required>
+                <label for="consent">Quero receber o boletim informativo por e-mail</label>
+            </div>
+            <button type="submit">Inscreva-se</button>
+        </form>
+    </section>
+
+</body>
+<footer style="background:#4b3c5d;color:#fff1ce;padding:2rem 0 1rem 0;margin-top:3rem;">
+    <div style="max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:2rem;">
+        <nav aria-label="Links essenciais">
+            <ul style="list-style:none;padding:0;margin:0;">
+                <li><a href="#" style="color:#fff1ce;text-decoration:underline;background:transparent!important;">Sobre nós</a></li>
+                <li><a href="#" style="color:#fff1ce;text-decoration:underline;background:transparent!important;">Política de privacidade</a></li>
+                <li><a href="#" style="color:#fff1ce;text-decoration:underline;background:transparent!important;">Termos de uso</a></li>
+            </ul>
+        </nav>
+        <section aria-label="Redes sociais" style="display:flex;flex-direction:column;gap:0.5rem;">
+            <span>Siga-nos:</span>
+            <div style="display:flex;gap:1rem;">
+                <a href="#" aria-label="Faceblock" style="color:#fff1ce;text-decoration:none;font-size:1.5rem;">FB</a>
+                <a href="#" aria-label="Tweety" style="color:#fff1ce;text-decoration:none;font-size:1.5rem;">TW</a>
+                <a href="#" aria-label="Instadrama" style="color:#fff1ce;text-decoration:none;font-size:1.5rem;">IG</a>
+            </div>
+        </section>
+        <section aria-label="Contato" style="min-width:180px;">
+            <span>Contato:</span><br>
+            <a href="contatos.html" style="color:#fff1ce;text-decoration:underline;">Formulário de contato</a><br>
+            <a href="mailto:contato@globaladventures.com" style="color:#fff1ce;text-decoration:underline;">contato@globaladventures.com</a>
+        </section>
+    </div>
+    <div style="text-align:center;margin-top:2rem;font-size:0.95rem;">
+        © 2035 Global Adventures Blog
+    </div>
+</footer>
+</html>
